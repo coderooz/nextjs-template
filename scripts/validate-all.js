@@ -22,6 +22,20 @@ function getTemplates() {
   });
 }
 
+// Recursively count route handler files (route.ts/js/tsx/jsx) under a directory.
+function countRouteHandlers(dir) {
+  let count = 0;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      count += countRouteHandlers(full);
+    } else if (/^route\.(ts|js|tsx|jsx)$/.test(entry.name)) {
+      count += 1;
+    }
+  }
+  return count;
+}
+
 function validate() {
   const templates = getTemplates();
   console.log(`\nValidating ${templates.length} templates...\n`);
@@ -70,14 +84,26 @@ function validate() {
       }
     }
 
-    // Check for src/app/layout.tsx or page.tsx
+    // Check for src/app/layout.tsx or page.tsx (UI templates),
+    // or at least one route handler (API-only templates).
     const appDir = join(dir, 'src', 'app');
     if (existsSync(appDir)) {
       const hasLayout = existsSync(join(appDir, 'layout.tsx')) || existsSync(join(appDir, 'layout.ts')) || existsSync(join(appDir, 'layout.jsx'));
       const hasPage = existsSync(join(appDir, 'page.tsx')) || existsSync(join(appDir, 'page.ts')) || existsSync(join(appDir, 'page.jsx'));
-      console.log(`  ${hasLayout ? '✓' : '✗'} src/app/layout.tsx`);
-      console.log(`  ${hasPage ? '✓' : '✗'} src/app/page.tsx`);
-      if (!hasLayout || !hasPage) allPassed = false;
+      const apiDir = join(appDir, 'api');
+      const isApiOnly = !hasLayout && !hasPage && existsSync(apiDir);
+
+      if (isApiOnly) {
+        // API-only template: no UI entry files expected; require route handlers instead.
+        const routeCount = countRouteHandlers(apiDir);
+        console.log(`  · API-only template (no UI layout/page expected)`);
+        console.log(`  ${routeCount > 0 ? '✓' : '✗'} src/app/api/**/route.* (${routeCount} found)`);
+        if (routeCount === 0) allPassed = false;
+      } else {
+        console.log(`  ${hasLayout ? '✓' : '✗'} src/app/layout.tsx`);
+        console.log(`  ${hasPage ? '✓' : '✗'} src/app/page.tsx`);
+        if (!hasLayout || !hasPage) allPassed = false;
+      }
     }
 
     console.log();

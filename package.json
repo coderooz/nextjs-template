@@ -49,7 +49,8 @@
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,css,md,yml}\"",
     "prepare": "node scripts/build.js",
     "prepublishOnly": "npm run lint",
-    "test": "node scripts/validate-all.js"
+    "test": "node scripts/validate-all.js",
+  "test:cli": "node --test tests/*.test.js"
   },
   "engines": {
     "node": ">=18.17.0"

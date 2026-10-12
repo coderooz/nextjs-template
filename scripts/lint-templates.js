@@ -16,12 +16,26 @@ function getTemplates() {
   });
 }
 
+function ensureDependencies(name, dir) {
+  if (existsSync(join(dir, 'node_modules'))) return true;
+  console.log(`\nInstalling dependencies for "${name}" (first run)...`);
+  try {
+    execSync('npm install --no-audit --no-fund', { cwd: dir, stdio: 'inherit', timeout: 300000 });
+    return true;
+  } catch (error) {
+    console.error(`✗ "${name}" dependency install failed — cannot lint/typecheck`);
+    return false;
+  }
+}
+
 function lintTemplate(name) {
   const dir = join(TEMPLATES_DIR, name);
   if (!existsSync(join(dir, 'package.json'))) {
     console.log(`Skipping "${name}" — no package.json`);
     return true;
   }
+
+  if (!ensureDependencies(name, dir)) return false;
 
   try {
     console.log(`\nLinting "${name}"...`);
@@ -40,6 +54,8 @@ function typecheckTemplate(name) {
     console.log(`Skipping typecheck for "${name}" — no tsconfig.json`);
     return true;
   }
+
+  if (!ensureDependencies(name, dir)) return false;
 
   try {
     console.log(`\nTypeChecking "${name}"...`);
