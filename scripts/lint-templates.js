@@ -39,7 +39,9 @@ function lintTemplate(name) {
 
   try {
     console.log(`\nLinting "${name}"...`);
-    execSync('npx next lint', { cwd: dir, stdio: 'inherit', timeout: 60000 });
+    // Delegate to the template's own lint script. Next.js 16 removed the
+    // `next lint` command, so invoking `npx next lint` directly is invalid.
+    execSync('npm run lint', { cwd: dir, stdio: 'inherit', timeout: 60000 });
     console.log(`✓ "${name}" lint passed`);
     return true;
   } catch (error) {
