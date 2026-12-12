@@ -17,18 +17,18 @@
     "starter",
     "app-router"
   ],
-  "homepage": "https://github.com/anomalyco/nextjs-template#readme",
+  "homepage": "https://github.com/coderooz/nextjs-template#readme",
   "bugs": {
-    "url": "https://github.com/anomalyco/nextjs-template/issues"
+    "url": "https://github.com/coderooz/nextjs-template/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/nextjs-template.git"
+    "url": "git+https://github.com/coderooz/nextjs-template.git"
   },
   "license": "MIT",
   "author": {
-    "name": "Anomalyco",
-    "url": "https://github.com/anomalyco"
+    "name": "Coderooz",
+    "url": "https://github.com/coderooz"
   },
   "type": "module",
   "bin": {
@@ -49,8 +49,8 @@
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,css,md,yml}\"",
     "prepare": "node scripts/build.js",
     "prepublishOnly": "npm run lint",
-    "test": "node scripts/validate-all.js",
-  "test:cli": "node --test tests/*.test.js"
+    "test": "node scripts/validate-all.js && node --test tests/*.test.js",
+    "test:cli": "node --test tests/*.test.js"
   },
   "engines": {
     "node": ">=18.17.0"

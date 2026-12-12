@@ -136,6 +136,6 @@ npm run format:check  # Check formatting
 
 ## Need Help?
 
-- Open a [GitHub Discussion](https://github.com/anomalyco/nextjs-template/discussions)
+- Open a [GitHub Discussion](https://github.com/coderooz/nextjs-template/discussions)
 - Check the [README](README.md) for template-specific documentation
 - Review existing templates in the `templates/` directory for reference patterns

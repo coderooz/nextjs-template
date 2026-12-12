@@ -35,8 +35,10 @@ coverage/
 tmp/
 temp/
 
-# Governance workspace
-.workspace/
+# Governance workspace — artefacts are local-only, reference systems are tracked
+.workspace/*
+!.workspace/PRI/
+!.workspace/LFI/
 
 # MCP runtime (ephemeral)
 .mcp-runtime.json

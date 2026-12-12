@@ -193,7 +193,7 @@ npx nextjs-template validate-template with-auth
 
 ## Known Issues / Notes
 
-- `package.json` `repository` field references `anomalyco/nextjs-template` but actual repo is `coderooz/nextjs-template` — needs update
+- `package.json` `repository` field references `coderooz/nextjs-template` — updated and verified
 - 16 agent .md files exist in `.opencode/agents/` but only 11 are configured in `opencode.jsonc` — 6 orphaned agents
 - No test framework at root level — `npm test` runs validation scripts, not unit tests
 - `.mcp-runtime.json` is ephemeral and should not be committed (currently is)

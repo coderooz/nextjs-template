@@ -12,7 +12,7 @@ We release patches for security vulnerabilities. The following versions are curr
 
 We take the security of this project seriously. If you discover a security vulnerability, please follow these steps:
 
-1. **Do not open a public issue** — instead, report it privately via [GitHub Security Advisories](https://github.com/anomalyco/nextjs-template/security/advisories/new).
+1. **Do not open a public issue** — instead, report it privately via [GitHub Security Advisories](https://github.com/coderooz/nextjs-template/security/advisories/new).
 2. Provide a detailed description of the vulnerability and steps to reproduce.
 3. Include the version(s) affected and any potential impact.
 

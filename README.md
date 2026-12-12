@@ -5,7 +5,7 @@
 
 # nextjs-template
 
-[![CI](https://github.com/anomalyco/nextjs-template/actions/workflows/ci.yml/badge.svg)](https://github.com/anomalyco/nextjs-template/actions/workflows/ci.yml)
+[![CI](https://github.com/coderooz/nextjs-template/actions/workflows/ci.yml/badge.svg)](https://github.com/coderooz/nextjs-template/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/nextjs-template)](https://www.npmjs.com/package/nextjs-template)
 [![npm downloads](https://img.shields.io/npm/dm/nextjs-template)](https://www.npmjs.com/package/nextjs-template)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -203,7 +203,7 @@ We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guid
 
 ## Security
 
-Report security vulnerabilities via [GitHub Security Advisories](https://github.com/anomalyco/nextjs-template/security/advisories/new). See [SECURITY.md](SECURITY.md) for details.
+Report security vulnerabilities via [GitHub Security Advisories](https://github.com/coderooz/nextjs-template/security/advisories/new). See [SECURITY.md](SECURITY.md) for details.
 
 ## License
 
@@ -212,5 +212,5 @@ This project is [MIT licensed](LICENSE).
 ---
 
 <p align="center">
-  <sub>Built with ❤️ by <a href="https://github.com/anomalyco">Anomalyco</a></sub>
+  <sub>Built with ❤️ by <a href="https://github.com/coderooz">Coderooz</a></sub>
 </p>

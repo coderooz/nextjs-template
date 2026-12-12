@@ -21,7 +21,7 @@ reference:
 | Version | 0.1.0 |
 | Type | npm package (CLI + template collection) |
 | License | MIT |
-| Author | Anomalyco |
+| Author | Coderooz |
 | Repository | `coderooz/nextjs-template` (GitHub, public) |
 | Package Manager | npm |
 | Node Requirement | >=18.17.0 |
